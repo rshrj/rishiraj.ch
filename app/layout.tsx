@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://rishiraj.ch"),
   title: "Rishi Raj",
   description:
-    "Rishi Raj — theoretical & mathematical physics PhD (Sorbonne) working on scientific computing, machine learning and quantitative research.",
+    "Rishi Raj, PhD — scientific computing, C++/Python, HPC and data compression. Building lossless compression for the CMS experiment at CERN.",
 };
 
 export default async function RootLayout({

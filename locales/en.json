@@ -1,6 +1,6 @@
 {
   "title": "Rishi Raj",
-  "description": "Theoretical & mathematical physics PhD (Sorbonne) working on scientific computing, machine learning and quantitative research.",
+  "description": "Rishi Raj, PhD — scientific computing, C++/Python, HPC and data compression. Building lossless compression for the CMS experiment at CERN.",
   "nav": {
     "writing": "Writing",
     "projects": "Projects",
@@ -8,9 +8,9 @@
     "about": "About"
   },
   "hero": {
-    "role": "Theoretical & Mathematical Physics",
-    "tagline": "Physics PhD from Sorbonne Université, moving from the mathematics of black holes into scientific computing, machine learning and quantitative research.",
-    "location": "Paris, France"
+    "role": "Scientific Computing · C++/Python · HPC · Data Compression",
+    "tagline": "PhD in theoretical and mathematical physics from Sorbonne University, now building lossless C++ compression for the CMS experiment at CERN.",
+    "location": "Geneva, Switzerland"
   },
   "sections": {
     "selectedWork": "Selected work",
@@ -27,6 +27,7 @@
     "experience": "Experience",
     "skills": "Skills",
     "awards": "Awards & fellowships",
+    "activities": "Activities",
     "contact": "Get in touch"
   },
   "ui": {

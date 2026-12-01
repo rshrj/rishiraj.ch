@@ -62,64 +62,44 @@ export default async function AboutPage({
         {t.about.lead}
       </h1>
 
-      {/* Lead — English (long-form content), sourced from the CV / LinkedIn. */}
+      {/* Lead — English (long-form content), sourced from the Nov 2026 CV. */}
       <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed">
         <p>
-          I am a theoretical and mathematical physicist. I defended my PhD at
-          Sorbonne Université (LPTHE) in June 2026, working with Boris Pioline on
-          BPS black holes and Donaldson–Thomas invariants — the mathematics of
-          how supersymmetric bound states form, and why their protected counts
-          jump across walls in moduli space.
+          I build scientific software. At CERN I work on the CMS experiment,
+          designing lossless C++ compression for raw detector data from the
+          upgraded LHC. My new pixel-detector format is 45% smaller than the
+          current one and bit-exact on every test event.
         </p>
         <p>
-          My background spans high-performance scientific computing, machine
-          learning, and full-stack software engineering. I enjoy translating
-          abstract mathematics into concrete algorithms that are conceptually
-          rigorous and practically robust — and I am now bringing that toolkit to
-          applied and quantitative research.
+          Before that I did a PhD in theoretical and mathematical physics at
+          Sorbonne University (LPTHE) with Boris Pioline, on BPS black holes and
+          Donaldson–Thomas invariants, defended on 10 June 2026. The work came
+          down to turning hard mathematics into computations that can be checked:
+          exact counts reduced to finite integrals, and 80+ Mathematica notebooks
+          validated numerically. It produced three peer-reviewed papers.
+        </p>
+        <p>
+          My strengths are numerical algorithms and high-performance C++ and
+          Python, with training in FPGA and GPU computing. I am looking for roles
+          in scientific software, HPC, machine learning and quantum computing.
         </p>
       </div>
 
       <div className="mt-14">
-        <Section label={t.about.education}>
-          <div className="space-y-4">
-            <Item
-              title="PhD, Theoretical & Mathematical Physics"
-              org="Sorbonne Université — LPTHE, Paris"
-              meta="2023–2026"
-            />
-            <Item
-              title="CERN STEAM Academy"
-              org="CERN, Geneva"
-              meta="2026"
-            />
-            <Item
-              title="M.S. Physics"
-              org="IIT Madras"
-              meta="2018–2023"
-            />
-            <Item
-              title="B.S. (Hons.) Theoretical & Mathematical Physics, Minor in Mathematics"
-              org="IIT Madras"
-              meta="2018–2023"
-            />
-          </div>
-        </Section>
-
         <Section label={t.about.experience}>
           <div className="space-y-4">
             <Item
+              title="Research Placement, CMS experiment"
+              org="CERN, Geneva"
+              meta="2026–now"
+            />
+            <Item
               title="Doctoral Researcher"
-              org="LPTHE, Sorbonne Université"
+              org="LPTHE, Sorbonne University"
               meta="2023–2026"
             />
             <Item
-              title="Participant, STEAM Academy"
-              org="CERN"
-              meta="2026"
-            />
-            <Item
-              title="Charpak Lab Fellow — Summer Researcher"
+              title="Charpak Lab Fellow, Summer Researcher"
               org="LPTHE / LPENS, Paris"
               meta="2023"
             />
@@ -128,10 +108,25 @@ export default async function AboutPage({
               org="IIT Madras"
               meta="2022–2023"
             />
+          </div>
+        </Section>
+
+        <Section label={t.about.education}>
+          <div className="space-y-4">
             <Item
-              title="Web Development Freelancer"
-              org="Zenoholics"
-              meta="2022"
+              title="PhD, Theoretical & Mathematical Physics"
+              org="Sorbonne University. Thesis: BPS Black Holes and Donaldson–Thomas Invariants"
+              meta="2023–2026"
+            />
+            <Item
+              title="CERN STEAM Academy"
+              org="Scientific computing, hardware and ML. Grade 5.5/6, top 6 of 24"
+              meta="2026"
+            />
+            <Item
+              title="BS (Hons) & MS, Theoretical Physics, Minor in Mathematics"
+              org="IIT Madras. MS GPA 9.59/10"
+              meta="2018–2023"
             />
           </div>
         </Section>
@@ -141,23 +136,27 @@ export default async function AboutPage({
             {[
               {
                 k: "Programming",
-                v: "Python · C/C++ (17/20) · Julia · Bash · SQL",
+                v: "C · C++17/20 · Python (NumPy, SciPy, pandas) · Mathematica · SQL · Bash",
               },
               {
-                k: "Scientific & symbolic",
-                v: "Mathematica · SageMath · NumPy/SciPy · GSL · Boost · ROOT",
+                k: "Numerics",
+                v: "ODE/PDE solvers · spectral methods · linear algebra · optimisation · statistics · information theory",
               },
               {
-                k: "ML & data",
-                v: "PyTorch · scikit-learn · pandas · time-series · cross-validation",
+                k: "Machine learning",
+                v: "Neural networks · gradient boosting · cross-validation · PyTorch · scikit-learn · XGBoost",
               },
               {
-                k: "HPC & parallel",
-                v: "CUDA · MPI · PBS · multi-core · profiling & optimization",
+                k: "Tools & systems",
+                v: "Linux · Git · CMake · Docker · pytest · ROOT · CMSSW · PBS batch clusters",
               },
               {
-                k: "Engineering",
-                v: "Linux · Git · CI/CD · Docker · pytest · CMake",
+                k: "Trained in",
+                v: "Modern C++/SIMD · OpenMP · CUDA · MPI · FPGAs (VHDL, Vitis HLS, hls4ml)",
+              },
+              {
+                k: "Languages",
+                v: "English (fluent) · French (A1) · German (A1)",
               },
             ].map((row) => (
               <div
@@ -173,21 +172,44 @@ export default async function AboutPage({
 
         <Section label={t.about.awards}>
           <div className="space-y-4">
-            <Item title="CERN STEAM Academy" org="CERN" meta="2026" />
+            <Item
+              title="COST research-visit grant"
+              org="University of Geneva"
+              meta="2026"
+            />
             <Item
               title="Charpak Lab Fellowship"
-              org="French Government / Campus France"
+              org="Campus France"
               meta="2023"
             />
             <Item
-              title="NIUS Physics Fellowship"
-              org="HBCSE, TIFR"
-              meta="2019–2020"
+              title="63rd and 64th Institute Day Prizes"
+              org="IIT Madras"
             />
             <Item
-              title="KVPY Fellowship"
-              org="DST, Government of India"
+              title="KVPY and NIUS science fellowships"
+              org="Government of India · HBCSE, TIFR"
               meta="2018–2023"
+            />
+          </div>
+        </Section>
+
+        <Section label={t.about.activities}>
+          <div className="space-y-4">
+            <Item
+              title="Patatrack GPU-software hackathon"
+              org="CERN"
+              meta="2026"
+            />
+            <Item
+              title="4EU+ PhD School on ML in Physics"
+              org="Copenhagen"
+              meta="2025"
+            />
+            <Item
+              title="ROOT open-source Fixathon"
+              org="CERN"
+              meta="2024"
             />
           </div>
         </Section>

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, type Locale } from "@/lib/translations";
-import { getEntry, getSlugs, formatDate } from "@/lib/content";
+import { getEntry, getSlugs, formatMonth } from "@/lib/content";
 import Container from "@/components/Container";
 import Prose from "@/components/Prose";
 
@@ -50,7 +50,7 @@ export default async function ProjectPage({
       </Link>
 
       <header className="mt-8 border-b border-hairline pb-8">
-        <p className="label">{formatDate(frontmatter.date, locale)}</p>
+        <p className="label">{formatMonth(frontmatter.date, locale)}</p>
         <h1 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight sm:text-[2.75rem]">
           {frontmatter.title}
         </h1>

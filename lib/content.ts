@@ -96,6 +96,17 @@ export function formatDate(iso: string, locale = "en"): string {
   }).format(date);
 }
 
+/** Month and year, e.g. "October 2026" — for entries dated only to the month. */
+export function formatMonth(iso: string, locale = "en"): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat(locale, {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 export function formatYear(iso: string): string {
   return iso.slice(0, 4);
 }

@@ -1,0 +1,33 @@
+---
+title: "Shrinking raw detector data for the upgraded LHC"
+date: "2026-10-01"
+summary: "A lossless C++ data format for the CMS pixel detector: 45% smaller than the current CMS format with the same compressor, bit-exact on every test event, 10 ms to encode and 5 ms to decode an event."
+role: "Research placement · CMS experiment, Next Generation Triggers project, CERN · Oct 2026 – present"
+tags: ["c++", "compression", "machine-learning", "benchmarking"]
+---
+
+Every collision the upgraded LHC produces has to be read out, moved and stored,
+so the size of the raw detector data is an engineering constraint on the whole
+experiment. My placement on the CMS Next Generation Triggers project is about
+making that data smaller without giving anything up.
+
+**A new lossless format for the pixel detector.** I designed a C++ data format
+for the CMS pixel detector that is **45% smaller** than the current CMS format
+when both use the same compressor. It is **bit-exact on every test event**, and
+fast: about **10 ms to encode and 5 ms to decode** an event.
+
+**Choosing the compressor with held-out data.** I benchmarked 41 compression
+settings across ZSTD, LZMA, LZ4 and Meta's OpenZL, evaluated on held-out test
+data. Trained OpenZL compressors produced files **13% smaller than ZSTD** at the
+same compression speed (105 MB/s).
+
+**Measuring lossy options where it matters.** Size alone is the wrong metric for
+lossy compression, so I measured lossy options through the full particle-tracking
+pipeline on 2,000 simulated collisions: the data can be cut to about a third of
+its original size for a **0.27-point loss in tracking efficiency**.
+
+**Learned probability models.** I trained neural-network probability models on an
+H100 GPU for compressing detector hits, and evaluated compact formats for the new
+calorimeter, landing within a few percent of the theoretical minimum size.
+
+A technical note is in preparation.

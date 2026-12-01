@@ -1,6 +1,6 @@
 {
   "title": "Rishi Raj",
-  "description": "Dottore in fisica teorica e matematica (Sorbona), impegnato nel calcolo scientifico, nel machine learning e nella ricerca quantitativa.",
+  "description": "Rishi Raj, PhD — calcolo scientifico, C++/Python, HPC e compressione dati. Sviluppa compressione senza perdita per l'esperimento CMS al CERN.",
   "nav": {
     "writing": "Scritti",
     "projects": "Progetti",
@@ -8,9 +8,9 @@
     "about": "Chi sono"
   },
   "hero": {
-    "role": "Fisica teorica e matematica",
-    "tagline": "Dottore in fisica alla Sorbonne Université, in transizione dalla matematica dei buchi neri al calcolo scientifico, al machine learning e alla ricerca quantitativa.",
-    "location": "Parigi, Francia"
+    "role": "Calcolo scientifico · C++/Python · HPC · Compressione dati",
+    "tagline": "Dottorato in fisica teorica e matematica alla Sorbonne Université; oggi sviluppo compressione C++ senza perdita per l'esperimento CMS al CERN.",
+    "location": "Ginevra, Svizzera"
   },
   "sections": {
     "selectedWork": "Lavori selezionati",
@@ -27,6 +27,7 @@
     "experience": "Esperienza",
     "skills": "Competenze",
     "awards": "Premi & borse",
+    "activities": "Attività",
     "contact": "Contattami"
   },
   "ui": {
