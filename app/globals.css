@@ -1,28 +1,33 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- *  Design tokens — "Slate": a single dark theme built on a five-colour
- *  slate-blue palette (#101820 · #354B60 · #7394AC · #B8D0DE · #F0F5F7).
- *  Deep navy ground with a soft steel-blue glow, icy-white ink, silver-blue
- *  secondary text, and translucent "glass" surfaces with hairline borders.
+ *  Design tokens — "Poster": warm cream paper, black ink, and colour that
+ *  appears only as printed gradient forms (after the SHIFT / FLOW gradient
+ *  posters). The gradient palette runs periwinkle → indigo → violet →
+ *  magenta → red-orange → peach → lilac.
  * ------------------------------------------------------------------ */
 :root {
-  color-scheme: dark;
-  --ink-900: #101820;
-  --ink-700: #354b60;
-  --ink-500: #7394ac;
-  --ink-300: #b8d0de;
-  --ink-50: #f0f5f7;
-  --ember: #d9733f; /* single warm counterpoint, used only in light/gradients */
+  color-scheme: light;
+  --paper: #f2eee6;
+  --ink: #15130f;
 
-  --background: var(--ink-900);
-  --foreground: var(--ink-50);
-  --muted: #93abbd; /* between steel and silver — 7.9:1 on the ground */
-  --hairline: rgb(184 208 222 / 0.16);
-  --surface: rgb(240 245 247 / 0.05);
-  --accent: var(--ink-300);
-  --selection: var(--ink-300);
-  --selection-text: var(--ink-900);
+  /* Poster gradient stops — the only colour on the site. */
+  --g-periwinkle: #9fb0f5;
+  --g-indigo: #3a2fd0;
+  --g-violet: #9b3ad6;
+  --g-magenta: #e5366b;
+  --g-orange: #f0582c;
+  --g-peach: #f6a36b;
+  --g-lilac: #c7a4ec;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --muted: #6b665c; /* 5.0:1 on paper */
+  --hairline: rgb(21 19 15 / 0.12);
+  --surface: rgb(255 255 255 / 0.5);
+  --accent: var(--g-indigo); /* 7.5:1 on paper */
+  --selection: var(--g-indigo);
+  --selection-text: var(--paper);
 }
 
 @theme inline {
@@ -32,12 +37,8 @@
   --color-hairline: var(--hairline);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
-  --color-ink-900: var(--ink-900);
-  --color-ink-700: var(--ink-700);
-  --color-ink-500: var(--ink-500);
-  --color-ink-300: var(--ink-300);
-  --color-ink-50: var(--ink-50);
-  --color-ember: var(--ember);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
 
   /* Helvetica Neue where installed (macOS / iOS), Inter elsewhere. */
   --font-sans: "Helvetica Neue", Helvetica, var(--font-sans);
@@ -58,24 +59,7 @@ html {
 }
 
 body {
-  /* Steel-blue glow from the upper left fading into deep navy, fixed so it
-     stays put while content scrolls over it. Kept low-intensity so body
-     text stays well above AA contrast everywhere. */
-  background:
-    radial-gradient(
-      ellipse 85% 75% at -5% 5%,
-      rgb(184 208 222 / 0.32) 0%,
-      rgb(115 148 172 / 0.3) 25%,
-      rgb(53 75 96 / 0.3) 55%,
-      transparent 85%
-    ),
-    radial-gradient(
-      ellipse 60% 50% at 100% 100%,
-      rgb(53 75 96 / 0.35) 0%,
-      transparent 70%
-    ),
-    var(--background);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: "Helvetica Neue", Helvetica, var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "cv05", "ss03";
@@ -92,72 +76,37 @@ body {
   outline-offset: 2px;
 }
 
-/* Film grain over the whole page — the printed-poster texture that keeps
-   gradients from looking flat and digital. Static SVG noise, ~4% opacity. */
+/* Paper grain over the whole page — the fine dark speckle of a printed
+   poster. Static SVG noise, multiplied into the page at low opacity. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.11;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 1.4 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* Hero aurora — large blurred light forms (see components/Aurora.tsx). */
-.aurora-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  will-change: transform;
+/* Hero flow form (see components/Aurora.tsx): a slow, barely-there drift so
+   the gradient feels alive without drawing the eye. */
+.flow-form {
+  animation: flow-drift 30s ease-in-out infinite alternate;
+  transform-origin: 60% 50%;
 }
-.aurora-orb-a {
-  /* steel blue, upper left */
-  width: 44rem;
-  height: 30rem;
-  left: -12rem;
-  top: -10rem;
-  background: radial-gradient(closest-side, rgb(115 148 172 / 0.55), transparent);
-  animation: aurora-drift-a 26s ease-in-out infinite alternate;
-}
-.aurora-orb-b {
-  /* warm ember, behind the photo column */
-  width: 30rem;
-  height: 22rem;
-  right: -6rem;
-  top: 2rem;
-  background: radial-gradient(closest-side, rgb(217 115 63 / 0.38), transparent);
-  animation: aurora-drift-b 32s ease-in-out infinite alternate;
-}
-.aurora-orb-c {
-  /* icy silver, low centre */
-  width: 38rem;
-  height: 20rem;
-  left: 30%;
-  bottom: -9rem;
-  background: radial-gradient(closest-side, rgb(184 208 222 / 0.22), transparent);
-  animation: aurora-drift-c 38s ease-in-out infinite alternate;
-}
-@keyframes aurora-drift-a {
-  to { transform: translate(6rem, 3rem) scale(1.08); }
-}
-@keyframes aurora-drift-b {
-  to { transform: translate(-5rem, 4rem) scale(1.12); }
-}
-@keyframes aurora-drift-c {
-  to { transform: translate(-4rem, -3rem) scale(0.94); }
+@keyframes flow-drift {
+  to { transform: translate(-2.5%, 2%) rotate(-4deg) scale(1.04); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aurora-orb { animation: none; }
+  .flow-form { animation: none; }
 }
 
-/* Glass card with a gradient hairline edge: silver at the top-left, fading
-   through steel to a faint ember at the bottom-right. */
+/* Card with a gradient hairline edge in the poster colours (indigo →
+   magenta → peach), on a faint white wash over the paper. */
 .glass-edge {
   position: relative;
-  background: linear-gradient(160deg, rgb(240 245 247 / 0.07), rgb(240 245 247 / 0.02));
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgb(255 255 255 / 0.42);
   transition: box-shadow 0.4s ease, transform 0.4s ease;
 }
 .glass-edge::before {
@@ -168,9 +117,9 @@ body::after {
   padding: 1px;
   background: linear-gradient(
     140deg,
-    rgb(184 208 222 / 0.55),
-    rgb(115 148 172 / 0.12) 45%,
-    rgb(217 115 63 / 0.45)
+    rgb(58 47 208 / 0.55),
+    rgb(229 54 107 / 0.3) 50%,
+    rgb(246 163 107 / 0.6)
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -178,7 +127,7 @@ body::after {
   pointer-events: none;
 }
 .glass-edge:hover {
-  box-shadow: 0 20px 60px -30px rgb(115 148 172 / 0.6);
+  box-shadow: 0 22px 50px -30px rgb(58 47 208 / 0.45);
   transform: translateY(-2px);
 }
 
@@ -188,41 +137,49 @@ body::after {
   border-image: linear-gradient(
       90deg,
       transparent,
-      rgb(184 208 222 / 0.28) 20%,
-      rgb(184 208 222 / 0.28) 80%,
+      rgb(21 19 15 / 0.16) 20%,
+      rgb(21 19 15 / 0.16) 80%,
       transparent
     )
     1;
 }
 
-/* Primary call to action: icy sheen with a soft steel glow on hover. */
+/* Primary call to action: solid ink pill that picks up a gradient glow. */
 .btn-sheen {
-  background: linear-gradient(135deg, var(--ink-50) 0%, var(--ink-300) 100%);
-  color: var(--ink-900);
-  box-shadow: 0 0 0 1px rgb(240 245 247 / 0.4) inset;
+  background: var(--ink);
+  color: var(--paper);
   transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 .btn-sheen:hover {
-  box-shadow:
-    0 0 0 1px rgb(240 245 247 / 0.6) inset,
-    0 10px 40px -8px rgb(184 208 222 / 0.55);
+  box-shadow: 0 12px 34px -10px rgb(155 58 214 / 0.55);
   transform: translateY(-1px);
 }
 
-/* Headline ink: icy white shading into silver blue, as in the palette card. */
+/* Headline ink: solid black, like the poster titles. Kept as a class so a
+   gradient fill can be reintroduced in one place. */
 .text-gradient {
-  background: linear-gradient(100deg, var(--ink-50) 30%, var(--ink-300) 100%);
+  color: var(--ink);
+}
+
+/* Fill text with the poster gradient (used sparingly, e.g. the 404). */
+.text-flow {
+  background: linear-gradient(
+    100deg,
+    var(--g-indigo),
+    var(--g-violet) 35%,
+    var(--g-magenta) 60%,
+    var(--g-orange) 80%,
+    var(--g-peach)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Frosted-glass surface: translucent fill, hairline border, backdrop blur. */
+/* Secondary pill surface: faint white wash with a hairline border. */
 .glass {
   background: var(--surface);
   border: 1px solid var(--hairline);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 
 /* Small uppercase tracked label — the Swiss "eyebrow". */
@@ -371,7 +328,6 @@ body::after {
   border: 1px solid var(--hairline);
   border-radius: 14px;
   padding: 1rem 1.1rem;
-  backdrop-filter: blur(12px);
   overflow-x: auto;
 }
 
@@ -388,10 +344,10 @@ body::after {
   padding: 0 0.1rem;
 }
 
-/* Single dark theme: always use shiki's dark tokens. */
+/* Light paper theme: always use shiki's light tokens. */
 .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
 .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
-  color: var(--shiki-dark);
+  color: var(--shiki-light);
 }
 
 /* Highlighted lines / words */

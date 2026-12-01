@@ -56,7 +56,8 @@ export default async function Home({
   };
 
   return (
-    <>
+    <div className="relative isolate overflow-x-clip">
+      <Aurora />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -66,9 +67,9 @@ export default async function Home({
 
       {/* Hero — name and claim as one unit; small photo beside the name on
           mobile so the pitch and CTA stay near the top of the first screen.
-          Full-bleed so the aurora can run edge to edge behind it. */}
-      <section className="relative isolate overflow-hidden">
-        <Aurora />
+          The gradient ribbon (Aurora) lives on the page wrapper below so it
+          can run past the hero without being clipped. */}
+      <section>
         <Container className="pt-12 pb-16 sm:pt-20 sm:pb-24">
           <div className="grid lg:grid-cols-12 lg:gap-x-8">
             <div className="lg:col-span-8">
@@ -100,7 +101,7 @@ export default async function Home({
                   </a>
                   <a
                     href={`mailto:${site.email}`}
-                    className="glass inline-flex items-center rounded-full px-6 py-3 text-sm font-medium transition-colors hover:border-ink-300/50 hover:text-accent"
+                    className="glass inline-flex items-center rounded-full px-6 py-3 text-sm font-medium transition-colors hover:border-ink/30 hover:text-accent"
                   >
                     {t.ui.email}
                   </a>
@@ -177,6 +178,6 @@ export default async function Home({
           </Row>
         </Container>
       )}
-    </>
+    </div>
   );
 }

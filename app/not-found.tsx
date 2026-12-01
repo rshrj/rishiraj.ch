@@ -37,7 +37,7 @@ export default async function NotFound() {
         <Container className="pt-10 pb-16 sm:pt-14 sm:pb-24">
           <p
             aria-hidden="true"
-            className="text-gradient font-display text-[clamp(8rem,34vw,22rem)] leading-[0.85] font-medium tracking-[-0.06em] select-none"
+            className="text-flow font-display text-[clamp(8rem,34vw,22rem)] leading-[0.85] font-medium tracking-[-0.06em] select-none"
           >
             404
           </p>
