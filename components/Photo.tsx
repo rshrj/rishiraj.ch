@@ -5,8 +5,8 @@ import Image from "next/image";
 /**
  * Landing-page photo slot. Renders the headshot if a `rishi.*` file is present
  * in `public/`, otherwise a neutral typographic placeholder — so the photo can
- * be dropped in later with no code change. Grayscale, a restrained Swiss
- * photographic treatment (no hover effect — it would be invisible on touch).
+ * be dropped in later with no code change. Shown in full colour — the one
+ * natural, colourful element on an otherwise monochrome page.
  */
 const CANDIDATES = ["rishi.jpg", "rishi.jpeg", "rishi.png", "rishi.webp"];
 
@@ -40,7 +40,7 @@ export default function Photo({
           fill
           priority
           sizes={sizes}
-          className="object-cover grayscale"
+          className="object-cover"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
