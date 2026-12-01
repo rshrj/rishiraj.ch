@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getTranslations, type Locale } from "@/lib/translations";
 
-// Share card for LinkedIn / Slack / X previews. Mirrors the site: warm paper,
+// Share card for LinkedIn / Slack / X previews. Mirrors the site: cool grey,
 // near-black ink, one accent rule.
 export const alt = "Rishi Raj";
 export const size = { width: 1200, height: 630 };
@@ -25,8 +25,8 @@ export default async function OpengraphImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#faf9f6",
-          color: "#14140f",
+          background: "#f3f4f6",
+          color: "#111318",
         }}
       >
         <div
@@ -35,7 +35,7 @@ export default async function OpengraphImage({
             fontSize: 22,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "#6f6f68",
+            color: "#5f636b",
           }}
         >
           {t.hero.location}
@@ -51,7 +51,7 @@ export default async function OpengraphImage({
           >
             Rishi Raj
           </div>
-          <div style={{ marginTop: 28, fontSize: 34, color: "#14140f" }}>
+          <div style={{ marginTop: 28, fontSize: 34, color: "#111318" }}>
             {t.hero.role}
           </div>
           <div
@@ -59,7 +59,7 @@ export default async function OpengraphImage({
               marginTop: 20,
               fontSize: 28,
               lineHeight: 1.4,
-              color: "#6f6f68",
+              color: "#5f636b",
               maxWidth: 960,
             }}
           >
@@ -68,7 +68,7 @@ export default async function OpengraphImage({
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <div style={{ width: 64, height: 6, background: "#2337c6" }} />
-          <div style={{ fontSize: 24, color: "#14140f" }}>rishiraj.ch</div>
+          <div style={{ fontSize: 24, color: "#111318" }}>rishiraj.ch</div>
         </div>
       </div>
     ),

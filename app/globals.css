@@ -2,31 +2,31 @@
 
 /* ------------------------------------------------------------------ *
  *  Design tokens — Swiss / International Typographic Style.
- *  Monochrome, warm off-white paper, near-black ink, one muted grey,
+ *  Monochrome, cool light-grey ground, near-black ink, one muted grey,
  *  hairline rules — plus a single ink-blue accent, used only for
  *  interactive states (hover, active, focus). Dark mode inverts via
  *  prefers-color-scheme.
  * ------------------------------------------------------------------ */
 :root {
-  --background: #faf9f6;
-  --foreground: #14140f;
-  --muted: #6f6f68;
-  --hairline: #e4e3dc;
-  --surface: #f1f0ea;
+  --background: #f3f4f6;
+  --foreground: #111318;
+  --muted: #5f636b;
+  --hairline: #e0e2e7;
+  --surface: #e9ebef;
   --accent: #2337c6;
-  --selection: #14140f;
-  --selection-text: #faf9f6;
+  --selection: #111318;
+  --selection-text: #f3f4f6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0b0b0c;
-    --foreground: #eceae2;
-    --muted: #8f8f88;
+    --foreground: #e8eaee;
+    --muted: #8e939b;
     --hairline: #26262a;
     --surface: #161618;
     --accent: #8b9bff;
-    --selection: #eceae2;
+    --selection: #e8eaee;
     --selection-text: #0b0b0c;
   }
 }
