@@ -26,6 +26,9 @@ export default function EntryList({
                 {entry.frontmatter.title}
               </h3>
               <time className="label shrink-0 pt-1">
+                {entry.frontmatter.draft && (
+                  <span className="mr-2 text-accent">Draft</span>
+                )}
                 {formatYear(entry.frontmatter.date)}
               </time>
             </div>

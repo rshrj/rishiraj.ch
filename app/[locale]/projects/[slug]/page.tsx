@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getTranslations, type Locale } from "@/lib/translations";
-import { getEntry, getSlugs, formatMonth } from "@/lib/content";
+import { getEntry, getSlugs, isVisible, formatMonth } from "@/lib/content";
 import Container from "@/components/Container";
 import Prose from "@/components/Prose";
 import Row from "@/components/Row";
@@ -34,7 +34,7 @@ export default async function ProjectPage({
   const { locale, slug } = await params;
   const t = getTranslations(locale as Locale);
   const entry = getEntry("projects", slug);
-  if (!entry || entry.frontmatter.draft) notFound();
+  if (!entry || !isVisible(entry)) notFound();
 
   const { frontmatter } = entry;
   const { default: MDXContent } = await import(

@@ -39,6 +39,17 @@ export interface Entry {
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
+/**
+ * Drafts (`draft: true`) are visible only in `next dev`, marked as drafts, so
+ * they can be previewed locally. Production builds never list or serve them.
+ */
+export const SHOW_DRAFTS = process.env.NODE_ENV === "development";
+
+/** Whether an entry may be shown in this environment. */
+export function isVisible(entry: Entry): boolean {
+  return SHOW_DRAFTS || !entry.frontmatter.draft;
+}
+
 function contentDir(kind: EntryKind): string {
   return path.join(CONTENT_ROOT, kind);
 }
@@ -63,12 +74,12 @@ function readEntry(kind: EntryKind, slug: string): Entry | null {
   };
 }
 
-/** All non-draft entries of a kind, newest first. */
+/** All visible entries of a kind (see SHOW_DRAFTS), newest first. */
 export function getEntries(kind: EntryKind): Entry[] {
   return readSlugs(kind)
     .map((slug) => readEntry(kind, slug))
     .filter((entry): entry is Entry => entry !== null)
-    .filter((entry) => !entry.frontmatter.draft)
+    .filter(isVisible)
     .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 }
 
@@ -76,7 +87,7 @@ export function getEntry(kind: EntryKind, slug: string): Entry | null {
   return readEntry(kind, slug);
 }
 
-/** Slugs for `generateStaticParams` (drafts excluded from the static build). */
+/** Slugs for `generateStaticParams` (drafts only in development). */
 export function getSlugs(kind: EntryKind): string[] {
   return getEntries(kind).map((entry) => entry.slug);
 }
