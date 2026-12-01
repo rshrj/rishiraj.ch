@@ -5,8 +5,8 @@ import Image from "next/image";
 /**
  * Landing-page photo slot. Renders the headshot if a `rishi.*` file is present
  * in `public/`, otherwise a neutral typographic placeholder — so the photo can
- * be dropped in later with no code change. Grayscale at rest, colour on hover
- * (a restrained Swiss photographic treatment).
+ * be dropped in later with no code change. Grayscale, a restrained Swiss
+ * photographic treatment (no hover effect — it would be invisible on touch).
  */
 const CANDIDATES = ["rishi.jpg", "rishi.jpeg", "rishi.png", "rishi.webp"];
 
@@ -19,12 +19,19 @@ function findPhoto(): string | null {
   return null;
 }
 
-export default function Photo({ className = "" }: { className?: string }) {
+export default function Photo({
+  className = "",
+  sizes = "220px",
+}: {
+  className?: string;
+  /** `sizes` hint for next/image — the slot's rendered width. */
+  sizes?: string;
+}) {
   const src = findPhoto();
 
   return (
     <div
-      className={`group relative aspect-[4/5] w-full overflow-hidden border border-hairline bg-surface ${className}`}
+      className={`relative aspect-[4/5] overflow-hidden border border-hairline bg-surface ${className}`}
     >
       {src ? (
         <Image
@@ -32,8 +39,8 @@ export default function Photo({ className = "" }: { className?: string }) {
           alt="Rishi Raj"
           fill
           priority
-          sizes="(max-width: 640px) 45vw, 220px"
-          className="object-cover grayscale transition duration-500 group-hover:grayscale-0"
+          sizes={sizes}
+          className="object-cover grayscale"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">

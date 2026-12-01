@@ -28,7 +28,7 @@ There is no test suite configured in this repo.
 
 All pages live under `app/[locale]/`, not `app/` directly (`app/page.tsx` has been removed in favor of this). Locale handling is split across two layers:
 
-- `proxy.ts` — runs on every request except `_next`, `api`, and static assets. If the URL has no locale prefix, it detects the preferred locale from the `Accept-Language` header (falling back to `en`) and redirects to `/{locale}/...`. If the URL already has a locale prefix, it passes the locale through via the `x-locale` response header. Supported locales are hardcoded in this file: `en`, `de`, `fr`, `it` (default `en`).
+- `proxy.ts` — runs on every request except `_next`, `api`, and static assets. If the URL has no locale prefix, it detects the preferred locale from the `Accept-Language` header (falling back to `en`) and redirects to `/{locale}/...`. If the URL already has a locale prefix, it passes the locale through via the `x-locale` response header. Supported locales (`en`, `de`, `fr`, `it`, default `en`) come from `lib/i18n-config.ts`, which `app/sitemap.ts` and `app/not-found.tsx` also use. The matcher also excludes `sitemap.xml` / `robots.txt`, which are root-level metadata routes.
 - `app/layout.tsx` (root layout) — reads the `x-locale` header (set by `proxy.ts`) to set `<html lang="...">`. This only works because the proxy runs first and sets that header; there's no cookie or URL parsing here.
 - `app/[locale]/layout.tsx` — reads `params.locale` directly (not the header) to generate locale-specific `<title>`/`<description>` metadata via `generateMetadata`.
 - `app/[locale]/page.tsx` — reads `params.locale` directly for in-page translated content.
@@ -40,8 +40,12 @@ When adding new locale-aware routes/pages under `app/[locale]/`, get the locale 
 - Translation strings live in `locales/{en,de,fr,it}.json`, one flat key/value file per locale.
 - `lib/translations.ts` imports all four JSON files, exposes the `Locale` union type (`'en' | 'de' | 'fr' | 'it'`) and `getTranslations(locale)`.
 - `lib/server-translations.ts` just re-exports `lib/translations.ts` — both exist as separate import paths (used from `app/[locale]/layout.tsx` vs `app/[locale]/page.tsx`), so keep them in sync rather than importing `lib/translations` everywhere.
-- When adding a new locale, update all three of: the `locales` array in `proxy.ts`, the `translations` object in `lib/translations.ts`, and the `languages` list in `components/LanguageSwitcher.tsx` — plus add the new `locales/{code}.json` file with all existing keys.
+- When adding a new locale, update all three of: the `locales` array in `lib/i18n-config.ts`, the `translations` object in `lib/translations.ts`, and the `languages` list in `components/LanguageSwitcher.tsx` — plus add the new `locales/{code}.json` file with all existing keys.
 - When adding a new translation key, add it to every file in `locales/`.
+
+### Layout grid
+
+Pages sit in `components/Container.tsx` (`max-w-5xl`) and lay content out with `components/Row.tsx`: a 12-column grid with a 3-column left aside (labels, metadata, back links) and 9-column content. Body content always starts at column 4, so every page shares one left edge. One accent colour (`--accent`, ink blue) is used only for hover, active and focus states.
 
 ### Client-side locale switching
 

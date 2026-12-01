@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations, type Locale } from "@/lib/translations";
 import { profileLinks } from "@/lib/site";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -7,7 +8,7 @@ export default function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="mt-24 border-t border-hairline">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-12 sm:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-12 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-baseline sm:justify-between">
           <nav
             aria-label={t.footer.contact}
@@ -22,7 +23,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                   {...(external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                  className="text-muted transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -35,7 +36,12 @@ export default function Footer({ locale }: { locale: Locale }) {
           <span className="label">
             © {new Date().getFullYear()} Rishi Raj
           </span>
-          <span className="label">{t.footer.note}</span>
+          <Link
+            href={`/${locale}/writing/colophon`}
+            className="label transition-colors hover:text-accent"
+          >
+            {t.footer.note}
+          </Link>
         </div>
       </div>
     </footer>

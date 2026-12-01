@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const locales = ['en', 'de', 'fr', 'it'];
-const defaultLocale = 'en';
+import { locales as localeList, defaultLocale } from '@/lib/i18n-config';
+
+const locales: readonly string[] = localeList;
 
 function getLocale(request: NextRequest): string {
   const acceptLanguage = request.headers.get('accept-language');
@@ -37,6 +38,7 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next|api|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|pdf)$).*)',
+    // sitemap.xml / robots.txt are root-level metadata routes, not localized.
+    '/((?!_next|api|favicon\\.ico|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|pdf|txt|xml)$).*)',
   ],
 };

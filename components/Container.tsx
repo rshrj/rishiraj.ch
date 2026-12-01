@@ -1,4 +1,5 @@
-/** Centered content column with the site's standard gutters. */
+/** Centered page frame with the site's standard gutters. Content inside is laid
+ *  out on the 12-column grid via `Row`. */
 export default function Container({
   children,
   className = "",
@@ -9,7 +10,7 @@ export default function Container({
   as?: React.ElementType;
 }) {
   return (
-    <Tag className={`mx-auto w-full max-w-3xl px-6 sm:px-8 ${className}`}>
+    <Tag className={`mx-auto w-full max-w-5xl px-6 sm:px-8 ${className}`}>
       {children}
     </Tag>
   );

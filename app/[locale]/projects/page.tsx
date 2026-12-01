@@ -1,6 +1,7 @@
 import { getTranslations, type Locale } from "@/lib/translations";
 import { getProjects } from "@/lib/content";
 import Container from "@/components/Container";
+import Row from "@/components/Row";
 import EntryList from "@/components/EntryList";
 
 export async function generateMetadata({
@@ -26,9 +27,9 @@ export default async function ProjectsIndex({
       <h1 className="font-display text-4xl font-semibold tracking-tight">
         {t.sections.projects}
       </h1>
-      <div className="mt-10">
+      <Row className="mt-10">
         <EntryList entries={entries} locale={locale} basePath="/projects" />
-      </div>
+      </Row>
     </Container>
   );
 }

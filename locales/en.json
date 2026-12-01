@@ -1,5 +1,6 @@
 {
   "title": "Rishi Raj",
+  "titleTagline": "Scientific Computing & HPC",
   "description": "Rishi Raj, PhD — scientific computing, C++/Python, HPC and data compression. Building lossless compression for the CMS experiment at CERN.",
   "nav": {
     "writing": "Writing",
@@ -21,7 +22,8 @@
     "projects": "Projects",
     "publications": "Publications",
     "about": "About",
-    "elsewhere": "Elsewhere"
+    "elsewhere": "Elsewhere",
+    "highlights": "Highlights"
   },
   "about": {
     "lead": "About",
@@ -44,6 +46,17 @@
   },
   "footer": {
     "contact": "Contact",
-    "note": "Built with Next.js · set in Inter."
+    "note": "Colophon"
+  },
+  "proof": {
+    "papers": "Peer-reviewed papers in JHEP, Ann. Henri Poincaré and Phys. Rev. D",
+    "compression": "Smaller CMS pixel-detector data, bit-exact",
+    "speedup": "Faster: C++20 simulator vs. the Mathematica prototype",
+    "steam": "CERN STEAM Academy, grade 5.5/6"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page doesn't exist or has moved.",
+    "back": "Back to the home page →"
   }
 }

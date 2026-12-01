@@ -3,7 +3,9 @@
 /* ------------------------------------------------------------------ *
  *  Design tokens — Swiss / International Typographic Style.
  *  Monochrome, warm off-white paper, near-black ink, one muted grey,
- *  hairline rules. Dark mode inverts via prefers-color-scheme.
+ *  hairline rules — plus a single ink-blue accent, used only for
+ *  interactive states (hover, active, focus). Dark mode inverts via
+ *  prefers-color-scheme.
  * ------------------------------------------------------------------ */
 :root {
   --background: #faf9f6;
@@ -11,6 +13,7 @@
   --muted: #6f6f68;
   --hairline: #e4e3dc;
   --surface: #f1f0ea;
+  --accent: #2337c6;
   --selection: #14140f;
   --selection-text: #faf9f6;
 }
@@ -22,6 +25,7 @@
     --muted: #8f8f88;
     --hairline: #26262a;
     --surface: #161618;
+    --accent: #8b9bff;
     --selection: #eceae2;
     --selection-text: #0b0b0c;
   }
@@ -33,6 +37,7 @@
   --color-muted: var(--muted);
   --color-hairline: var(--hairline);
   --color-surface: var(--surface);
+  --color-accent: var(--accent);
 
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
@@ -65,7 +70,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--foreground);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -136,7 +141,8 @@ body {
 }
 
 .prose a:hover {
-  text-decoration-color: var(--foreground);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .prose strong {

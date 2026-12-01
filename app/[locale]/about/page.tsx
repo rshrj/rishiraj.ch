@@ -1,6 +1,7 @@
 import { getTranslations, type Locale } from "@/lib/translations";
 import { profileLinks } from "@/lib/site";
 import Container from "@/components/Container";
+import Row from "@/components/Row";
 
 export async function generateMetadata({
   params,
@@ -11,7 +12,7 @@ export async function generateMetadata({
   return { title: getTranslations(locale as Locale).about.lead };
 }
 
-/** Two-column section: label on the left, content on the right. */
+/** Grid row with a hairline rule: label on the left, content on the right. */
 function Section({
   label,
   children,
@@ -20,9 +21,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-4 border-t border-hairline py-8 sm:grid-cols-[9rem_1fr] sm:gap-8">
-      <h2 className="label pt-1">{label}</h2>
-      <div>{children}</div>
+    <section className="border-t border-hairline py-8">
+      <Row aside={<h2 className="label lg:pt-1">{label}</h2>}>{children}</Row>
     </section>
   );
 }
@@ -63,7 +63,8 @@ export default async function AboutPage({
       </h1>
 
       {/* Lead — English (long-form content), sourced from the Nov 2026 CV. */}
-      <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed">
+      <Row className="mt-8">
+      <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
         <p>
           I build scientific software. At CERN I work on the CMS experiment,
           designing lossless C++ compression for raw detector data from the
@@ -84,6 +85,7 @@ export default async function AboutPage({
           in scientific software, HPC, machine learning and quantum computing.
         </p>
       </div>
+      </Row>
 
       <div className="mt-14">
         <Section label={t.about.experience}>
@@ -225,7 +227,7 @@ export default async function AboutPage({
                   {...(external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+                  className="underline decoration-muted underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                 >
                   {link.label}
                 </a>

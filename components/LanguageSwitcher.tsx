@@ -33,8 +33,8 @@ export default function LanguageSwitcher() {
           className={
             "text-xs font-medium uppercase tracking-wider underline-offset-4 transition-colors " +
             (currentLocale === lang.code
-              ? "text-foreground underline decoration-1"
-              : "text-muted hover:text-foreground hover:underline")
+              ? "text-foreground underline decoration-accent decoration-2"
+              : "text-muted hover:text-accent")
           }
         >
           {lang.code}

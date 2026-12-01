@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { getTranslations, type Locale } from "@/lib/translations";
 
-export default function Nav() {
+export default function Nav({ locale: localeProp }: { locale?: Locale } = {}) {
   const params = useParams();
   const pathname = usePathname();
-  const locale = (params.locale as Locale) ?? "en";
+  // Pages outside [locale] (the root 404) pass the locale explicitly.
+  const locale = localeProp ?? (params.locale as Locale) ?? "en";
   const t = getTranslations(locale);
   const base = `/${locale}`;
 
@@ -23,11 +24,11 @@ export default function Nav() {
 
   return (
     <header className="border-b border-hairline">
-      <div className="mx-auto w-full max-w-3xl px-6 sm:px-8">
+      <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <nav className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5">
           <Link
             href={base}
-            className="font-display text-base font-semibold tracking-tight transition-opacity hover:opacity-60"
+            className="font-display text-base font-semibold tracking-tight transition-colors hover:text-accent"
           >
             Rishi Raj
           </Link>
@@ -39,8 +40,8 @@ export default function Nav() {
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={
                     isActive(item.href)
-                      ? "underline decoration-1 underline-offset-4"
-                      : "text-muted underline-offset-4 transition-colors hover:text-foreground hover:underline"
+                      ? "underline decoration-accent decoration-2 underline-offset-[6px]"
+                      : "text-muted underline-offset-[6px] transition-colors hover:text-accent"
                   }
                 >
                   {item.label}
@@ -53,7 +54,7 @@ export default function Nav() {
                 href={`${base}/cv`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-60"
+                className="font-medium underline decoration-1 underline-offset-[6px] transition-colors hover:text-accent"
               >
                 {t.nav.cv}&nbsp;↓
               </a>

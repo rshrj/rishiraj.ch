@@ -22,7 +22,7 @@ export default function EntryList({
             className="group block py-6"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-lg font-semibold tracking-tight underline-offset-4 group-hover:underline">
+              <h3 className="font-display text-lg font-semibold tracking-tight underline-offset-4 transition-colors group-hover:text-accent group-hover:underline">
                 {entry.frontmatter.title}
               </h3>
               <time className="label shrink-0 pt-1">

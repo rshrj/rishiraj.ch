@@ -16,10 +16,22 @@ export async function generateMetadata({
 
   return {
     title: {
-      default: t.title,
+      default: `${t.title} — ${t.titleTagline}`,
       template: `%s — ${t.title}`,
     },
     description: t.description,
+    openGraph: {
+      type: "profile",
+      siteName: t.title,
+      title: `${t.title} — ${t.titleTagline}`,
+      description: t.description,
+      locale,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${t.title} — ${t.titleTagline}`,
+      description: t.description,
+    },
   };
 }
 
