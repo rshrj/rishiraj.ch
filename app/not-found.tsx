@@ -42,7 +42,7 @@ export default async function NotFound() {
             404
           </p>
 
-          <Row className="mt-10 border-t border-hairline pt-8 sm:mt-14">
+          <Row className="rule-fade mt-10 pt-8 sm:mt-14">
             <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               {t.notFound.title}
             </h1>

@@ -2,7 +2,8 @@ import { ImageResponse } from "next/og";
 import { getTranslations, type Locale } from "@/lib/translations";
 
 // Share card for LinkedIn / Slack / X previews. Mirrors the site's slate
-// palette: navy ground with a steel-blue glow, icy-white ink.
+// palette: navy ground, steel-blue glow with a warm ember counterpoint,
+// icy-white ink.
 export const alt = "Rishi Raj";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -26,7 +27,7 @@ export default async function OpengraphImage({
           justifyContent: "space-between",
           padding: "72px 80px",
           background:
-            "radial-gradient(ellipse 80% 90% at 0% 0%, rgba(115,148,172,0.55) 0%, rgba(53,75,96,0.45) 45%, #101820 85%)",
+            "radial-gradient(ellipse 45% 60% at 92% 30%, rgba(217,115,63,0.38) 0%, rgba(217,115,63,0) 100%), radial-gradient(ellipse 80% 90% at 0% 0%, rgba(115,148,172,0.55) 0%, rgba(53,75,96,0.45) 45%, #101820 85%)",
           backgroundColor: "#101820",
           color: "#f0f5f7",
         }}

@@ -62,7 +62,7 @@ export default async function WritingPost({
       </Row>
 
       <Row
-        className="mt-10 border-t border-hairline pt-10"
+        className="rule-fade mt-10 pt-10"
         aside={
           entry.frontmatter.tags && entry.frontmatter.tags.length > 0 ? (
             <div className="flex flex-wrap gap-2 lg:sticky lg:top-24">

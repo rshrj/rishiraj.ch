@@ -63,7 +63,7 @@ export default async function ProjectPage({
       </Row>
 
       <Row
-        className="mt-10 border-t border-hairline pt-10"
+        className="rule-fade mt-10 pt-10"
         aside={
           <aside className="space-y-5 text-sm lg:sticky lg:top-24">
             {frontmatter.role && (

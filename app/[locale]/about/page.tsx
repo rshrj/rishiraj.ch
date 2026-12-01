@@ -21,7 +21,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-hairline py-8">
+    <section className="rule-fade py-8">
       <Row aside={<h2 className="label lg:pt-1">{label}</h2>}>{children}</Row>
     </section>
   );
