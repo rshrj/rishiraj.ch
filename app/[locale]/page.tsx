@@ -4,6 +4,7 @@ import { getWriting, getProjects } from "@/lib/content";
 import Container from "@/components/Container";
 import Photo from "@/components/Photo";
 import EntryList from "@/components/EntryList";
+import { site } from "@/lib/site";
 
 export default async function Home({
   params,
@@ -32,6 +33,27 @@ export default async function Home({
         <p className="mt-12 max-w-2xl text-xl leading-relaxed sm:text-2xl">
           {t.hero.tagline}
         </p>
+
+        {/* Call to action — what a recruiter should do next. */}
+        <div className="mt-10 max-w-2xl border-t border-hairline pt-6">
+          <p className="text-muted">{t.hero.seeking}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={`/${locale}/cv`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-80"
+            >
+              {t.ui.downloadCv}&nbsp;↓
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="text-sm font-medium underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              {t.ui.email}
+            </a>
+          </div>
+        </div>
       </Container>
 
       {/* Selected work */}

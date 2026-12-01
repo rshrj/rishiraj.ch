@@ -5,12 +5,14 @@
     "writing": "Scritti",
     "projects": "Progetti",
     "publications": "Pubblicazioni",
-    "about": "Chi sono"
+    "about": "Chi sono",
+    "cv": "CV"
   },
   "hero": {
     "role": "Calcolo scientifico · C++/Python · HPC · Compressione dati",
     "tagline": "Dottorato in fisica teorica e matematica alla Sorbonne Université; oggi sviluppo compressione C++ senza perdita per l'esperimento CMS al CERN.",
-    "location": "Ginevra, Svizzera"
+    "location": "Ginevra, Svizzera",
+    "seeking": "Aperto a ruoli in software scientifico, HPC, machine learning e calcolo quantistico."
   },
   "sections": {
     "selectedWork": "Lavori selezionati",
@@ -36,7 +38,9 @@
     "viewAllPublications": "Tutte le pubblicazioni →",
     "allWriting": "Scritti",
     "allProjects": "Progetti",
-    "readingTimeSuffix": "min di lettura"
+    "readingTimeSuffix": "min di lettura",
+    "downloadCv": "Scarica il CV",
+    "email": "Scrivimi"
   },
   "footer": {
     "contact": "Contatto",

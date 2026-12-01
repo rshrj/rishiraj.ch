@@ -5,12 +5,14 @@
     "writing": "Writing",
     "projects": "Projects",
     "publications": "Publications",
-    "about": "About"
+    "about": "About",
+    "cv": "CV"
   },
   "hero": {
     "role": "Scientific Computing · C++/Python · HPC · Data Compression",
     "tagline": "PhD in theoretical and mathematical physics from Sorbonne University, now building lossless C++ compression for the CMS experiment at CERN.",
-    "location": "Geneva, Switzerland"
+    "location": "Geneva, Switzerland",
+    "seeking": "Open to roles in scientific software, HPC, machine learning and quantum computing."
   },
   "sections": {
     "selectedWork": "Selected work",
@@ -36,7 +38,9 @@
     "viewAllPublications": "All publications →",
     "allWriting": "Writing",
     "allProjects": "Projects",
-    "readingTimeSuffix": "min read"
+    "readingTimeSuffix": "min read",
+    "downloadCv": "Download CV",
+    "email": "Email me"
   },
   "footer": {
     "contact": "Contact",

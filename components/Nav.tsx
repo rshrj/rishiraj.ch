@@ -12,10 +12,10 @@ export default function Nav() {
   const base = `/${locale}`;
 
   const items = [
-    { href: `${base}/writing`, label: t.nav.writing },
     { href: `${base}/projects`, label: t.nav.projects },
-    { href: `${base}/publications`, label: t.nav.publications },
     { href: `${base}/about`, label: t.nav.about },
+    { href: `${base}/publications`, label: t.nav.publications },
+    { href: `${base}/writing`, label: t.nav.writing },
   ];
 
   const isActive = (href: string) =>
@@ -47,6 +47,17 @@ export default function Nav() {
                 </Link>
               </li>
             ))}
+            <li>
+              {/* /{locale}/cv redirects to the current CV PDF (next.config.ts). */}
+              <a
+                href={`${base}/cv`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-60"
+              >
+                {t.nav.cv}&nbsp;↓
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
