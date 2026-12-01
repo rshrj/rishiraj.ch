@@ -31,7 +31,7 @@ export default function LanguageSwitcher() {
           aria-current={currentLocale === lang.code ? "true" : undefined}
           title={lang.name}
           className={
-            "font-mono text-xs uppercase tracking-wide underline-offset-4 transition-colors " +
+            "text-xs font-medium uppercase tracking-wider underline-offset-4 transition-colors " +
             (currentLocale === lang.code
               ? "text-foreground underline decoration-1"
               : "text-muted hover:text-foreground hover:underline")

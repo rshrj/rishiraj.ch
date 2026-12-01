@@ -65,7 +65,7 @@ export default async function PublicationsPage({
                   href={`https://arxiv.org/abs/${pub.arxiv}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
+                  className="text-xs tabular-nums underline decoration-muted underline-offset-4 transition-colors hover:decoration-foreground"
                 >
                   arXiv:{pub.arxiv} ↗
                 </a>

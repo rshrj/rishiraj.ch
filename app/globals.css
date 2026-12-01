@@ -36,7 +36,7 @@
 
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
-  --font-mono: var(--font-mono);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* ------------------------------------------------------------------ *
@@ -69,11 +69,13 @@ body {
   outline-offset: 2px;
 }
 
-/* Small uppercase tracked mono label — the Swiss "eyebrow". */
+/* Small uppercase tracked label — the Swiss "eyebrow". */
 .label {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -195,7 +197,7 @@ body {
 
 /* Inline code */
 .prose :not(pre) > code {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.875em;
   background: var(--surface);
   padding: 0.15em 0.4em;
@@ -205,7 +207,7 @@ body {
 
 /* Fenced code blocks (rehype-pretty-code / shiki) */
 .prose pre {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.85rem;
   line-height: 1.6;
   background: var(--surface);
@@ -247,7 +249,7 @@ body {
 }
 
 .prose [data-rehype-pretty-code-figure] [data-rehype-pretty-code-title] {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.75rem;
   color: var(--muted);
   margin-bottom: 0.5rem;

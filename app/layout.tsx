@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Inter_Tight } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import { headers } from "next/headers";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
-// Single neutral grotesque, done right: Inter for body/UI, Inter Tight for
-// display headings, Geist Mono for metadata / code. Exposed as CSS variables
-// that globals.css maps into Tailwind's font tokens.
+// Single neutral grotesque, done right: Inter for body/UI and metadata labels,
+// Inter Tight for display headings. No webfont mono — code blocks fall back to
+// the system monospace stack. Exposed as CSS variables that globals.css maps
+// into Tailwind's font tokens.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -16,12 +17,6 @@ const inter = Inter({
 const interTight = Inter_Tight({
   subsets: ["latin"],
   variable: "--font-display",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -45,7 +40,7 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${inter.variable} ${interTight.variable} ${geistMono.variable} antialiased`}
+        className={`${inter.variable} ${interTight.variable} antialiased`}
       >
         {children}
       </body>

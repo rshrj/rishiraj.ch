@@ -11,7 +11,7 @@ export async function generateMetadata({
   return { title: getTranslations(locale as Locale).about.lead };
 }
 
-/** Two-column section: mono label on the left, content on the right. */
+/** Two-column section: label on the left, content on the right. */
 function Section({
   label,
   children,
