@@ -70,12 +70,12 @@ export default async function Home({
           <div className="lg:col-span-8">
             <p className="label">{t.hero.location}</p>
             <div className="mt-4 flex items-end justify-between gap-6">
-              <h1 className="font-display text-[clamp(2.75rem,9vw,5rem)] font-semibold leading-[0.92] tracking-tight">
+              <h1 className="text-gradient pb-1 font-display text-[clamp(2.75rem,9vw,5rem)] font-medium leading-[0.95] tracking-tight">
                 {site.name}
               </h1>
               <Photo className="w-20 shrink-0 sm:w-28 lg:hidden" sizes="112px" />
             </div>
-            <p className="mt-5 font-display text-xl font-medium tracking-tight sm:text-2xl">
+            <p className="mt-5 font-display text-xl font-medium tracking-tight sm:text-[1.375rem]">
               {t.hero.role}
             </p>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
@@ -90,13 +90,13 @@ export default async function Home({
                   href={`/${locale}/cv`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent"
+                  className="inline-flex items-center rounded-full bg-ink-50 px-6 py-3 text-sm font-medium text-ink-900 transition-colors hover:bg-ink-300"
                 >
                   {t.ui.downloadCv}&nbsp;↓
                 </a>
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-sm font-medium underline decoration-muted underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                  className="glass inline-flex items-center rounded-full px-6 py-3 text-sm font-medium transition-colors hover:border-ink-300/50 hover:text-accent"
                 >
                   {t.ui.email}
                 </a>
@@ -112,10 +112,10 @@ export default async function Home({
       {/* Proof points */}
       <Container className="border-t border-hairline py-12">
         <Row aside={<h2 className="label lg:pt-2">{t.sections.highlights}</h2>}>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {proof.map((item) => (
-              <li key={item.value}>
-                <p className="font-display text-3xl font-semibold tracking-tight tabular-nums">
+              <li key={item.value} className="glass rounded-2xl p-5">
+                <p className="text-gradient font-display text-[1.75rem] font-medium tracking-tight whitespace-nowrap tabular-nums">
                   {item.value}
                 </p>
                 <p className="mt-2 text-sm leading-snug text-muted">

@@ -65,9 +65,12 @@ export default async function WritingPost({
         className="mt-10 border-t border-hairline pt-10"
         aside={
           entry.frontmatter.tags && entry.frontmatter.tags.length > 0 ? (
-            <div className="flex flex-wrap gap-x-3 gap-y-1 lg:sticky lg:top-8">
+            <div className="flex flex-wrap gap-2 lg:sticky lg:top-24">
               {entry.frontmatter.tags.map((tag) => (
-                <span key={tag} className="label">
+                <span
+                  key={tag}
+                  className="label rounded-full border border-hairline px-2.5 py-1"
+                >
                   {tag}
                 </span>
               ))}

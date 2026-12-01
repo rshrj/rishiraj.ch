@@ -33,9 +33,12 @@ export default function EntryList({
               {entry.frontmatter.summary}
             </p>
             {entry.frontmatter.tags && entry.frontmatter.tags.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {entry.frontmatter.tags.map((tag) => (
-                  <span key={tag} className="label">
+                  <span
+                    key={tag}
+                    className="label rounded-full border border-hairline px-2.5 py-1"
+                  >
                     {tag}
                   </span>
                 ))}

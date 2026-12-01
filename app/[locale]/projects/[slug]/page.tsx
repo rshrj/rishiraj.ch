@@ -65,7 +65,7 @@ export default async function ProjectPage({
       <Row
         className="mt-10 border-t border-hairline pt-10"
         aside={
-          <aside className="space-y-5 text-sm lg:sticky lg:top-8">
+          <aside className="space-y-5 text-sm lg:sticky lg:top-24">
             {frontmatter.role && (
               <p className="leading-relaxed text-muted">{frontmatter.role}</p>
             )}
@@ -86,9 +86,12 @@ export default async function ProjectPage({
               </ul>
             )}
             {frontmatter.tags && frontmatter.tags.length > 0 && (
-              <div className="flex flex-wrap gap-x-3 gap-y-1">
+              <div className="flex flex-wrap gap-2">
                 {frontmatter.tags.map((tag) => (
-                  <span key={tag} className="label">
+                  <span
+                    key={tag}
+                    className="label rounded-full border border-hairline px-2.5 py-1"
+                  >
                     {tag}
                   </span>
                 ))}

@@ -31,7 +31,7 @@ export default function Photo({
 
   return (
     <div
-      className={`relative aspect-[4/5] overflow-hidden border border-hairline bg-surface ${className}`}
+      className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-hairline bg-surface ${className}`}
     >
       {src ? (
         <Image
@@ -40,7 +40,7 @@ export default function Photo({
           fill
           priority
           sizes={sizes}
-          className="object-cover grayscale"
+          className="object-cover grayscale contrast-[1.05] brightness-95"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">

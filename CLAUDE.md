@@ -45,7 +45,7 @@ When adding new locale-aware routes/pages under `app/[locale]/`, get the locale 
 
 ### Layout grid
 
-Pages sit in `components/Container.tsx` (`max-w-5xl`) and lay content out with `components/Row.tsx`: a 12-column grid with a 3-column left aside (labels, metadata, back links) and 9-column content. Body content always starts at column 4, so every page shares one left edge. One accent colour (`--accent`, ink blue) is used only for hover, active and focus states.
+Pages sit in `components/Container.tsx` (`max-w-5xl`) and lay content out with `components/Row.tsx`: a 12-column grid with a 3-column left aside (labels, metadata, back links) and 9-column content. Body content always starts at column 4, so every page shares one left edge. Single dark "slate" theme (palette tokens `--ink-900` … `--ink-50` in `app/globals.css`) with a fixed steel-blue glow, `.glass` surfaces and `.text-gradient` headlines. The accent (`--accent`, silver blue) is used only for hover, active and focus states.
 
 ### Client-side locale switching
 

@@ -4,10 +4,10 @@ import { headers } from "next/headers";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 
-// Single neutral grotesque, done right: Inter for body/UI and metadata labels,
-// Inter Tight for display headings. No webfont mono — code blocks fall back to
-// the system monospace stack. Exposed as CSS variables that globals.css maps
-// into Tailwind's font tokens.
+// Helvetica Neue is preferred (see globals.css); Inter / Inter Tight are the
+// webfont fallback for platforms without it (Windows, Android, Linux). No
+// webfont mono — code blocks fall back to the system monospace stack. Exposed
+// as CSS variables that globals.css maps into Tailwind's font tokens.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",

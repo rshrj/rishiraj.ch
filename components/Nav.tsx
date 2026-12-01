@@ -23,7 +23,7 @@ export default function Nav({ locale: localeProp }: { locale?: Locale } = {}) {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="border-b border-hairline">
+    <header className="sticky top-0 z-20 border-b border-hairline bg-ink-900/55 backdrop-blur-xl">
       <div className="mx-auto w-full max-w-5xl px-6 sm:px-8">
         <nav className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-5">
           <Link

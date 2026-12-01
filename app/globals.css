@@ -1,34 +1,27 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ *
- *  Design tokens — Swiss / International Typographic Style.
- *  Monochrome, cool light-grey ground, near-black ink, one muted grey,
- *  hairline rules — plus a single ink-blue accent, used only for
- *  interactive states (hover, active, focus). Dark mode inverts via
- *  prefers-color-scheme.
+ *  Design tokens — "Slate": a single dark theme built on a five-colour
+ *  slate-blue palette (#101820 · #354B60 · #7394AC · #B8D0DE · #F0F5F7).
+ *  Deep navy ground with a soft steel-blue glow, icy-white ink, silver-blue
+ *  secondary text, and translucent "glass" surfaces with hairline borders.
  * ------------------------------------------------------------------ */
 :root {
-  --background: #f3f4f6;
-  --foreground: #111318;
-  --muted: #5f636b;
-  --hairline: #e0e2e7;
-  --surface: #e9ebef;
-  --accent: #2337c6;
-  --selection: #111318;
-  --selection-text: #f3f4f6;
-}
+  color-scheme: dark;
+  --ink-900: #101820;
+  --ink-700: #354b60;
+  --ink-500: #7394ac;
+  --ink-300: #b8d0de;
+  --ink-50: #f0f5f7;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b0b0c;
-    --foreground: #e8eaee;
-    --muted: #8e939b;
-    --hairline: #26262a;
-    --surface: #161618;
-    --accent: #8b9bff;
-    --selection: #e8eaee;
-    --selection-text: #0b0b0c;
-  }
+  --background: var(--ink-900);
+  --foreground: var(--ink-50);
+  --muted: #93abbd; /* between steel and silver — 7.9:1 on the ground */
+  --hairline: rgb(184 208 222 / 0.16);
+  --surface: rgb(240 245 247 / 0.05);
+  --accent: var(--ink-300);
+  --selection: var(--ink-300);
+  --selection-text: var(--ink-900);
 }
 
 @theme inline {
@@ -38,9 +31,15 @@
   --color-hairline: var(--hairline);
   --color-surface: var(--surface);
   --color-accent: var(--accent);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-300: var(--ink-300);
+  --color-ink-50: var(--ink-50);
 
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  /* Helvetica Neue where installed (macOS / iOS), Inter elsewhere. */
+  --font-sans: "Helvetica Neue", Helvetica, var(--font-sans);
+  --font-display: "Helvetica Neue", Helvetica, var(--font-display);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -57,9 +56,26 @@ html {
 }
 
 body {
-  background: var(--background);
+  /* Steel-blue glow from the upper left fading into deep navy, fixed so it
+     stays put while content scrolls over it. Kept low-intensity so body
+     text stays well above AA contrast everywhere. */
+  background:
+    radial-gradient(
+      ellipse 85% 75% at -5% 5%,
+      rgb(184 208 222 / 0.32) 0%,
+      rgb(115 148 172 / 0.3) 25%,
+      rgb(53 75 96 / 0.3) 55%,
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 100%,
+      rgb(53 75 96 / 0.35) 0%,
+      transparent 70%
+    ),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "cv05", "ss03";
   text-rendering: optimizeLegibility;
 }
@@ -74,9 +90,25 @@ body {
   outline-offset: 2px;
 }
 
+/* Headline ink: icy white shading into silver blue, as in the palette card. */
+.text-gradient {
+  background: linear-gradient(100deg, var(--ink-50) 30%, var(--ink-300) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Frosted-glass surface: translucent fill, hairline border, backdrop blur. */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
 /* Small uppercase tracked label — the Swiss "eyebrow". */
 .label {
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 0.6875rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -103,7 +135,7 @@ body {
 .prose h2,
 .prose h3,
 .prose h4 {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, var(--font-display), ui-sans-serif, system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -218,8 +250,9 @@ body {
   line-height: 1.6;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: 6px;
+  border-radius: 14px;
   padding: 1rem 1.1rem;
+  backdrop-filter: blur(12px);
   overflow-x: auto;
 }
 
@@ -236,17 +269,10 @@ body {
   padding: 0 0.1rem;
 }
 
-/* Dual-theme shiki: default to light tokens, swap to dark under dark scheme. */
+/* Single dark theme: always use shiki's dark tokens. */
 .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
 .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
-  color: var(--shiki-light);
-}
-
-@media (prefers-color-scheme: dark) {
-  .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
-  .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
-    color: var(--shiki-dark);
-  }
+  color: var(--shiki-dark);
 }
 
 /* Highlighted lines / words */
