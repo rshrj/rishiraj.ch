@@ -20,14 +20,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b0b0c;
+    --background: #111318;
     --foreground: #e8eaee;
     --muted: #8e939b;
-    --hairline: #26262a;
-    --surface: #161618;
+    --hairline: #262a31;
+    --surface: #191c22;
     --accent: #8b9bff;
     --selection: #e8eaee;
-    --selection-text: #0b0b0c;
+    --selection-text: #111318;
   }
 }
 
