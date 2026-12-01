@@ -57,6 +57,7 @@
   "notFound": {
     "title": "Page not found",
     "body": "This page doesn't exist or has moved.",
-    "back": "Back to the home page →"
+    "suggestions": "Try one of these instead",
+    "home": "Home"
   }
 }

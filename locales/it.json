@@ -57,6 +57,7 @@
   "notFound": {
     "title": "Pagina non trovata",
     "body": "Questa pagina non esiste o è stata spostata.",
-    "back": "Torna alla home →"
+    "suggestions": "Prova invece",
+    "home": "Home"
   }
 }
