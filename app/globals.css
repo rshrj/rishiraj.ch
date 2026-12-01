@@ -13,7 +13,7 @@
   --muted: #5f636b;
   --hairline: #e0e2e7;
   --surface: #e9ebef;
-  --accent: #1f4fd8; /* true blue, 6.0:1 on #f3f4f6 */
+  --accent: #d4251a; /* Swiss red, 4.7:1 on #f3f4f6 */
   --selection: #111318;
   --selection-text: #f3f4f6;
 }
@@ -25,7 +25,7 @@
     --muted: #8e939b;
     --hairline: #262a31;
     --surface: #191c22;
-    --accent: #6ea8ff; /* clear sky blue, 7.6:1 on #111318 */
+    --accent: #ff5a4e; /* Swiss red lifted for dark, 6.0:1 on #111318 */
     --selection: #e8eaee;
     --selection-text: #111318;
   }

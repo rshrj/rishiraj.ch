@@ -67,7 +67,7 @@ export default async function OpengraphImage({
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div style={{ width: 64, height: 6, background: "#1f4fd8" }} />
+          <div style={{ width: 64, height: 6, background: "#d4251a" }} />
           <div style={{ fontSize: 24, color: "#111318" }}>rishiraj.ch</div>
         </div>
       </div>
