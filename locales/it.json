@@ -43,7 +43,8 @@
     "readingTimeSuffix": "min di lettura",
     "downloadCv": "Scarica il CV",
     "email": "Scrivimi",
-    "contents": "Indice"
+    "contents": "Indice",
+    "toggleTheme": "Passa tra modalità chiara e scura"
   },
   "footer": {
     "contact": "Contatto",

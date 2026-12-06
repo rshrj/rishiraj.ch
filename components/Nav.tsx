@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { getTranslations, type Locale } from "@/lib/translations";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Nav({ locale: localeProp }: { locale?: Locale } = {}) {
   const params = useParams();
@@ -32,7 +33,7 @@ export default function Nav({ locale: localeProp }: { locale?: Locale } = {}) {
           >
             Rishi Raj
           </Link>
-          <ul className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
             {items.map((item) => (
               <li key={item.href}>
                 <Link
@@ -58,6 +59,9 @@ export default function Nav({ locale: localeProp }: { locale?: Locale } = {}) {
               >
                 {t.nav.cv}&nbsp;↓
               </a>
+            </li>
+            <li className="flex items-center">
+              <ThemeToggle label={t.ui.toggleTheme} />
             </li>
           </ul>
         </nav>

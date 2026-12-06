@@ -43,7 +43,8 @@
     "readingTimeSuffix": "Min. Lesezeit",
     "downloadCv": "Lebenslauf herunterladen",
     "email": "E-Mail schreiben",
-    "contents": "Inhalt"
+    "contents": "Inhalt",
+    "toggleTheme": "Zwischen hellem und dunklem Modus wechseln"
   },
   "footer": {
     "contact": "Kontakt",

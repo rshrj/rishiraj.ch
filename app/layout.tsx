@@ -20,6 +20,11 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
+// Runs before first paint: resolve the theme (stored choice from ThemeToggle,
+// else the OS preference) onto <html data-theme> so there's no flash. While no
+// choice is stored, keep following OS changes live.
+const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)");function a(){var s=null;try{s=localStorage.getItem("theme")}catch(e){}d.dataset.theme=s==="light"||s==="dark"?s:m.matches?"dark":"light"}a();m.addEventListener("change",a)}catch(e){}})()`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://rishiraj.ch"),
   title: "Rishi Raj",
@@ -37,8 +42,13 @@ export default async function RootLayout({
   const headersList = await headers();
   const locale = headersList.get("x-locale") ?? "en";
 
+  // suppressHydrationWarning: the theme script below sets data-theme on <html>
+  // before React hydrates, so the attribute legitimately differs from the server.
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${inter.variable} ${interTight.variable} antialiased`}
       >

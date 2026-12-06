@@ -43,7 +43,8 @@
     "readingTimeSuffix": "min read",
     "downloadCv": "Download CV",
     "email": "Email me",
-    "contents": "Contents"
+    "contents": "Contents",
+    "toggleTheme": "Switch between light and dark mode"
   },
   "footer": {
     "contact": "Contact",

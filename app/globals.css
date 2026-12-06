@@ -3,9 +3,10 @@
 /* ------------------------------------------------------------------ *
  *  Design tokens — Swiss / International Typographic Style.
  *  Monochrome, cool light-grey ground, near-black ink, one muted grey,
- *  hairline rules — plus a single ink-blue accent, used only for
- *  interactive states (hover, active, focus). Dark mode inverts via
- *  prefers-color-scheme.
+ *  hairline rules — plus a single Swiss-red accent, used only for
+ *  interactive states (hover, active, focus). Dark mode is set on
+ *  <html data-theme> (ThemeToggle + the inline script in app/layout.tsx);
+ *  without JS it falls back to prefers-color-scheme.
  * ------------------------------------------------------------------ */
 :root {
   --background: #f3f4f6;
@@ -24,10 +25,32 @@
   --c3: #00b894; /* aqua */
   --c4: #6a4ce2; /* violet */
   --c-neutral: #8a8f98;
+  color-scheme: light;
+}
+
+/* Dark tokens. Kept in two places: the explicit choice, and the no-JS
+   fallback below. Edit both together. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111318;
+  --foreground: #e8eaee;
+  --muted: #8e939b;
+  --hairline: #262a31;
+  --surface: #191c22;
+  --accent: #ff5a4e; /* Swiss red lifted for dark, 6.0:1 on #111318 */
+  --selection: #e8eaee;
+  --selection-text: #111318;
+
+  --c1: #338ced;
+  --c2: #e76624;
+  --c3: #00a888;
+  --c4: #9887ef;
+  --c-neutral: #6b7079;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --background: #111318;
     --foreground: #e8eaee;
     --muted: #8e939b;
@@ -251,17 +274,39 @@ body {
   padding: 0 0.1rem;
 }
 
-/* Dual-theme shiki: default to light tokens, swap to dark under dark scheme. */
+/* Dual-theme shiki: default to light tokens, swap to dark in dark mode. */
 .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
 .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
   color: var(--shiki-light);
 }
 
+:root[data-theme="dark"] .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
+:root[data-theme="dark"] .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
+  color: var(--shiki-dark);
+}
+
 @media (prefers-color-scheme: dark) {
-  .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
-  .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
+  :root:not([data-theme]) .prose [data-rehype-pretty-code-figure] code[data-theme*=" "],
+  :root:not([data-theme]) .prose [data-rehype-pretty-code-figure] code[data-theme*=" "] span {
     color: var(--shiki-dark);
   }
+}
+
+/* Theme toggle (components/ThemeToggle.tsx): show the icon for the other mode.
+   Unlayered, so it overrides Tailwind utilities on the button.
+   Without JS the button does nothing, so hide it. */
+.theme-toggle {
+  display: none;
+}
+:root[data-theme] .theme-toggle {
+  display: inline-flex;
+}
+.theme-icon-sun,
+:root[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+:root[data-theme="dark"] .theme-icon-sun {
+  display: block;
 }
 
 /* Highlighted lines / words */
