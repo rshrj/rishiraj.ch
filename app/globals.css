@@ -276,8 +276,31 @@ body {
   margin-bottom: 0.5rem;
 }
 
-/* KaTeX display math should scroll rather than overflow the column. */
-.prose .katex-display {
+/* Math is native MathML rendered by Temml (rehype-mathml); base rules live in
+ * app/math.css. Swap --font-math to try another OpenType math face. */
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("/fonts/math/STIXTwoMath-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Math";
+  src: url("/fonts/math/NotoSansMath-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --font-math: "Libertinus Math";
+}
+
+/* Match the math's x-height to Inter so inline math doesn't look shrunken. */
+.prose math {
+  font-size: 1.12em;
+}
+
+/* Display math should scroll rather than overflow the column. */
+.prose math.tml-display {
+  margin: 1.4em 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;

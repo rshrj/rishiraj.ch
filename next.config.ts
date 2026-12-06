@@ -33,7 +33,9 @@ const withMDX = createMDX({
       ["remark-mdx-frontmatter", { name: "frontmatter" }],
     ],
     rehypePlugins: [
-      ["rehype-katex"],
+      // Temml → native MathML, typeset by the browser in the OpenType math
+      // font set by --font-math (globals.css); base rules in app/math.css.
+      ["@daiji256/rehype-mathml"],
       // Dual-theme highlighting emits --shiki-light / --shiki-dark CSS vars that
       // globals.css switches on prefers-color-scheme. keepBackground:false lets
       // our own code-block surface show through.

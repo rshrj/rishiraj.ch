@@ -39,6 +39,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // sitemap.xml / robots.txt are root-level metadata routes, not localized.
-    '/((?!_next|api|favicon\\.ico|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|pdf|txt|xml)$).*)',
+    '/((?!_next|api|favicon\\.ico|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|pdf|txt|xml|woff2?)$).*)',
   ],
 };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { headers } from "next/headers";
-import "katex/dist/katex.min.css";
+import "./math.css";
 import "./globals.css";
 
 // Single neutral grotesque, done right: Inter for body/UI and metadata labels,
