@@ -72,6 +72,10 @@ export default async function Home({
             <div className="mt-4 flex items-end justify-between gap-6">
               <h1 className="font-display text-[clamp(2.75rem,9vw,5rem)] font-semibold leading-[0.92] tracking-tight">
                 {site.name}
+                {/* Post-nominal: same baseline, subordinate to the name. */}
+                <span className="ml-[0.3em] text-[0.36em] font-medium tracking-normal text-muted">
+                  PhD
+                </span>
               </h1>
               <Photo className="w-20 shrink-0 sm:w-28 lg:hidden" sizes="112px" />
             </div>
